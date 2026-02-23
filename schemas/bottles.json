@@ -1,0 +1,66 @@
+{
+  "schema_name": "bottles",
+  "schema_version": "1.0",
+  "description": "Plastic Bottles",
+  "annotation_types": [
+    {
+      "id": "bottle",
+      "label": "Bottle",
+      "type": "box",
+      "color": "#E54444",
+      "min_count": 0,
+      "max_count": null,
+      "parent": null,
+      "children": [
+        "label",
+        "bottle_cap"
+      ],
+      "radius": 5,
+      "sample_color": true,
+      "sample_color_description": "Plastic color",
+      "icon": "icons/water.png",
+      "tag_groups": [
+        {
+          "id": "material",
+          "label": "Material",
+          "options": [
+            "Plastic",
+            "Glass",
+            "Tetrapack"
+          ],
+          "default": "Plastic",
+          "disables_children": {}
+        }
+      ]
+    },
+    {
+      "id": "label",
+      "label": "Label",
+      "type": "box",
+      "color": "#44E573",
+      "min_count": 0,
+      "max_count": null,
+      "parent": "bottle",
+      "children": [],
+      "radius": 5,
+      "sample_color": true,
+      "sample_color_description": "Label color",
+      "icon": "icons/label.png"
+    },
+    {
+      "id": "bottle_cap",
+      "label": "Cap",
+      "type": "point",
+      "color": "#A244E5",
+      "min_count": 0,
+      "max_count": null,
+      "parent": "bottle",
+      "children": [],
+      "radius": 5,
+      "sample_color": true,
+      "sample_color_description": "Bottle cap color",
+      "icon": "icons/bottle.png"
+    }
+  ],
+  "image_flags": []
+}

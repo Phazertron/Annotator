@@ -1,0 +1,51 @@
+services:
+  annotator:
+    build: .
+    image: annotator:latest
+
+    # ── Display ──────────────────────────────────────────────────────────────
+    # Forward the host X11 display into the container.
+    #
+    # Linux:
+    #   No changes needed — DISPLAY and /tmp/.X11-unix are auto-detected.
+    #   Run:  xhost +local:docker   (once per session)
+    #
+    # Windows (WSLg):
+    #   Set DISPLAY=:0 in a .env file or your shell environment.
+    #   WSLg exposes /tmp/.X11-unix automatically.
+    #
+    # Windows (VcXsrv / Xming):
+    #   Set DISPLAY=host.docker.internal:0.0 in a .env file.
+    #   Enable "Disable access control" in VcXsrv.
+    #
+    # macOS (XQuartz):
+    #   Run XQuartz, then:  xhost + $(hostname)
+    #   Set DISPLAY=host.docker.internal:0
+    environment:
+      - DISPLAY=${DISPLAY:-:0}
+      - QT_QPA_PLATFORM=xcb
+
+    volumes:
+      # X11 socket — required for GUI on Linux / WSLg
+      - /tmp/.X11-unix:/tmp/.X11-unix:ro
+
+      # Mount your local image dataset (edit the left-hand path)
+      - ./dataset:/app/dataset
+
+      # Mount your schema files
+      - ./schemas:/app/schemas
+
+      # Persist annotation sidecars back to the host
+      - ./dataset:/app/dataset
+
+    # Pass schema files to the launcher
+    command: >
+      /app/dataset
+      --schemas /app/schemas/example.json
+
+    # Keep stdin open so the app can receive keyboard events
+    stdin_open: true
+    tty: true
+
+    # Allow the container to connect to the X11 socket
+    network_mode: host
